@@ -2,12 +2,18 @@
 
 Shrish Premkrishna · December 22, 2026
 
-[Paper (PDF, 7 pages)](paper/sharp.pdf) · [LaTeX source](paper/sharp.tex) · [Lean proof](lean/README.md)
+[Paper (PDF, 8 pages)](paper/sharp.pdf) · [LaTeX source](paper/sharp.tex) · [Lean proof](lean/README.md)
 
-**What was known.** Sepehr Hajebi [disproved](https://arxiv.org/abs/2612.06264) both conjectures in December 2026: for every tournament that is not transitive, and for exactly which patterns with four or more colours; those examples
-have N vertices and only allow sets of size exp((log N)^a) for a power a < 1 (3/4 for the cyclic triangle, 9/10 for the rainbow triangle), while the classical argument of Erdős and Hajnal always gives sets of size exp(c √(log N)).
+**What was known.** In December 2026 Sepehr Hajebi [disproved](https://arxiv.org/abs/2612.06264) the directed and the multicolour versions of the Erdős–Hajnal conjecture.
+The directed version fails for every tournament that is not transitive. For four or more colours he determined exactly which coloured patterns violate the
+multicolour version: those that contain a rainbow triangle or a double path. In his examples on N vertices, the sets in question (acyclic sets, or sets that miss a colour)
+have size at most exp(O((log N)^a)) for a power a < 1, which one can read off from his theorems: for instance 3/4 for the cyclic triangle and 9/10 for the rainbow triangle. The classical argument of Erdős and Hajnal always gives sets of size exp(c √(log N)).
 
-**What this adds.** A different, shorter construction for the same patterns brings the upper bound down to exp(C √(log N log log N)), so the right power of log N is 1/2. The remaining factor √(log log N) in the exponent is open.
+**What this adds.** A different construction, built on the same templates, brings the upper bound down to exp(C √(log N log log N)). So the right power of log N is 1/2.
+The remaining factor √(log log N) in the exponent is open.
+
+**What is formal.** Lean proves the three theorems below as they are stated in the paper, Theorem 1.3 for templates with at least two points and at least one kind of label.
+Theorem 1.2 is about patterns that contain a rainbow triangle or a double path. That no other pattern violates the multicolour conjecture for four or more colours is quoted from Hajebi and is not part of the formal proof.
 
 | Result | Paper | Lean theorem | Lean statement |
 |---|---|---|---|

@@ -34,7 +34,7 @@
 \begin{document}
 \begin{abstract}
 Hajebi recently disproved the directed and the multicolour versions of the Erd\H{o}s--Hajnal conjecture. We give upper and lower bounds for how badly they fail. The two bounds differ by a factor of order $\sqrt{\log\log N}$ in the exponent.
-For every tournament $H$ that is not transitive there are oriented graphs on $N$ vertices without $H$ in which all acyclic sets have size at most $\exp(C\sqrt{\log N\log\log N})$. For $k\ge4$ and every $k$-edge-coloured complete graph $H$ that violates the multicolour conjecture there are $k$-edge-colourings of $K_N$ without $H$ in which every set of more than $\exp(C\sqrt{\log N\log\log N})$ vertices contains all colours.
+For every tournament $H$ that is not transitive there are oriented graphs on $N$ vertices without $H$ in which all acyclic sets have size at most $\exp(C\sqrt{\log N\log\log N})$. For $k\ge4$ and every $k$-edge-coloured complete graph $H$ that violates the multicolour conjecture there are $k$-edge-colourings of $K_N$ without $H$ in which every set of more than $\exp(C\sqrt{\log N\log\log N})$ vertices contains all colours, where $C$ depends on $k$.
 In both cases sets of size $\exp(c\sqrt{\log N})$ always exist, by the classical argument of Erd\H{o}s and Hajnal. The examples come from one random construction with a short proof.
 \end{abstract}
 \maketitle
@@ -46,7 +46,7 @@ Two extensions of the conjecture are false. This was shown recently by Hajebi~\c
 
 \subsection*{Tournaments}
 In this paper digraphs have no loops and no parallel arcs, but two vertices may be joined by arcs in both directions. An \emph{oriented graph} is a digraph without such pairs of arcs. A set of vertices is \emph{acyclic} if it induces no directed cycle. We say that a digraph \emph{contains} $H$ if it has a subdigraph isomorphic to $H$.
-Harutyunyan, McDiarmid and Puig i Surroca~\cite{HMP} conjectured that for every tournament $H$, every digraph on $N$ vertices that does not contain $H$ has an acyclic set of size $N^\eps$ with $\eps=\eps(H)>0$. This is true if $H$ is transitive. Hajebi disproved it in all other cases.
+Harutyunyan, McDiarmid and Puig i Surroca~\cite{HMP} conjectured that for every tournament $H$, every digraph on $N$ vertices that does not contain $H$ has an acyclic set of size $N^\eps$ with $\eps=\eps(H)>0$. This is true if $H$ is transitive. Hajebi disproved it for the cyclic triangle, and hence in all other cases.
 
 \begin{theorem}\label{thm:directed}
 There is an absolute constant $C$, and for every tournament $H$ that is not transitive there is $c>0$, such that the following holds for all sufficiently large $N$.
@@ -60,7 +60,7 @@ There is an absolute constant $C$, and for every tournament $H$ that is not tran
 \end{theorem}
 
 \subsection*{Edge colourings}
-Let $k\ge2$, and let $H$ be a complete graph whose edges are coloured with colours from $[k]$. A colouring of the edges of $K_N$ with the colours $[k]$ contains $H$ if it has a copy of $H$ in which every edge has the same colour as in $H$. The multicolour conjecture~\cite{EH,FGP} says that if it does not contain $H$, then some set of $N^\eps$ vertices misses at least one of the $k$ colours. For $k=2$ this is the original conjecture.
+Let $k\ge2$, and let $H$ be a complete graph whose edges are coloured with colours from $[k]$. A colouring of the edges of $K_N$ with the colours $[k]$ contains $H$ if it has a copy of $H$ in which every edge has the same colour as in $H$. The multicolour conjecture~\cite{EH,FGP} says that if it does not contain $H$, then some set of $N^\eps$ vertices misses at least one of the $k$ colours, where $\eps=\eps(H)>0$. For $k=2$ this is the original conjecture.
 A \emph{rainbow triangle} is a triangle with three different colours. A \emph{double path} is a $K_4$ with two colours, each of which forms a path on four vertices. For $k\ge4$ Hajebi~\cite[Corollary~2.8 and its proof]{Hajebi} showed that the conjecture fails for $H$ if and only if $H$ contains a rainbow triangle or a double path. For $k=3$ it fails if $H$ contains a double path.
 
 \begin{theorem}\label{thm:colour}
@@ -75,6 +75,8 @@ vertices.
 \end{enumerate}
 \end{theorem}
 
+By the result of Hajebi quoted above, for $k\ge4$ these are exactly the $H$ that violate the multicolour conjecture. This gives the statement in the abstract. We do not prove the part of his result that is used here, namely that there are no other such~$H$.
+
 \subsection*{What was known and what is open}
 The first parts of both theorems are not new in substance. For colourings Erd\H{o}s and Hajnal proved the bound for every $k$ and every $H$, see the introduction of~\cite{FGP}. For the cyclic triangle Harutyunyan, McDiarmid and Puig i Surroca~\cite[Proposition~3.4 of the arXiv version]{HMP} proved the bound in Theorem~\ref{thm:directed}(i). For other tournaments we use the same classical method, and we give a proof that covers both settings.
 
@@ -82,7 +84,7 @@ The second parts improve the bounds that are implicit in~\cite{Hajebi}. There th
 \[
  \exp\bigl(O((\log N)^{3/4})\bigr),\qquad\exp\bigl(O((\log N)^{9/10})\bigr),\qquad\exp\bigl(O((\log N)^{16/17})\bigr),
 \]
-respectively. The exponent $\frac12$ is best possible in all three cases.
+respectively. Our theorems show that the right exponent of $\log N$ is $\frac12$ in all three cases, up to a factor of order at most $\sqrt{\log\log N}$.
 
 A gap remains between $\sqrt{\log N}$ and $\sqrt{\log N\log\log N}$. Our upper bounds have exactly the form of the lower bound that Buci\'c, Nguyen, Scott and Seymour~\cite{BNSS} proved for graphs. They showed that one can replace $\exp(c\sqrt{\log N})$ by $\exp(c\sqrt{\log N\log\log N})$ in the theorem of Erd\H{o}s and Hajnal, which is the case of two colours, and also for ordered graphs~\cite[6.2]{BNSS} and if the host is itself a tournament~\cite[6.4]{BNSS}.
 In our examples many pairs of vertices are not joined by an arc, or have an additional colour. For such hosts we can only prove the classical bound. Does the bound of~\cite{BNSS} hold for acyclic sets in oriented graphs without a given tournament, or for sets that miss a colour if there are more than two colours? If so, then it is sharp there up to the constant $c$.
@@ -110,6 +112,8 @@ with the following properties.
 \end{enumerate}
 \end{theorem}
 
+For edge colourings, property (ii) is the conclusion of Hajebi's Theorem~2.7~\cite{Hajebi}, there for cliques of bounded size and here for cliques of every size.
+
 \begin{proof}[Proof of Theorems~\ref{thm:directed}(ii) and~\ref{thm:colour}(ii)]
 Labellings restrict to subsets. Let $n$ be the integer part of $\exp(C\sqrt{\log N\log\log N})$. Then we have $(\log n)^2/\log\log n\ge C'\log N$ for large $N$, where $C'\to\infty$ with $C$. So for a suitable constant $C$ Theorem~\ref{thm:host} gives labellings of exactly $N$ elements.
 
@@ -126,9 +130,10 @@ But neither of them has a homogeneous subset $U$ as in (ii). This is clear for t
 \]
 \end{proof}
 
-% LEAN: release only after lean/check.sh and lean/recheck.sh have passed.
 \subsection*{Formal proof}
-Theorems~\ref{thm:directed}, \ref{thm:colour} and~\ref{thm:host} are proved in Lean~4 with Mathlib, the last one for $|Q|\ge2$ and $\Sigma\ne\emptyset$. The code accompanies this paper. The formal proof uses no result from the literature that is not in Mathlib. It has the same steps as the proof below, but it proves its own correlation inequality in place of Suen's, counts predicted positions of a word instead of hits with disjoint supports, and uses other parameters.
+Theorems~\ref{thm:directed}, \ref{thm:colour} and~\ref{thm:host} are proved in Lean~4 with Mathlib, the last one for $|Q|\ge2$ and $\Sigma\ne\emptyset$. The code accompanies this paper. Theorem~\ref{thm:colour} is formalized as it is stated, for $H$ with a rainbow triangle or a double path. That no other $H$ violates the multicolour conjecture for $k\ge4$ is quoted from~\cite{Hajebi} and is not part of the formal proof.
+
+The proofs in Lean use no result from the literature that is not in Mathlib. They have the same steps as the proofs below, with some differences in detail. Lean proves its own correlation inequality in place of Suen's, counts predicted positions of a word instead of hits with disjoint supports, takes the words pairwise different, uses a matching with an edge of every colour, and has other parameters.
 
 \section{The construction}\label{sec:construction}
 
@@ -173,7 +178,7 @@ Write $U\sim U'$ if $U\ne U'$ and $E_U$ and $E_{U'}$ involve a common symbol. Th
 \[
  \mu=|\T|p,\qquad\delta=\max_U\sum_{U'\sim U}\Pr(E_{U'}),\qquad\Delta=\sum_U\sum_{U'\sim U}\Pr(E_U\cap E_{U'}).
 \]
-By the inequality of Suen in the form of Janson~\cite[Theorem~3]{Janson}, the probability that no $E_U$ occurs is at most
+If no event in one family has a symbol in common with an event in another, then the two families are independent. So by the inequality of Suen in the form of Janson~\cite[Theorem~3]{Janson}, the probability that no $E_U$ occurs is at most
 \begin{equation}\label{eq:suen}
  \exp\bigl(-\Omega(\min\{\mu,\,\mu/\delta,\,\mu^2/\Delta\})\bigr).
 \end{equation}
@@ -193,7 +198,11 @@ There are at most $2^L((q+1)M)^w$ choices of $S,W,W_1,\ldots,W_q$ with $|W|=w$. 
 
 \section{The words}
 
-A \emph{list system} assigns to every $T\subseteq[L]$ with $|T|=3$, every $u\in[m]^T$ and every $j\in[L]\setminus T$ a set $\Lambda(T,u,j)\subseteq[m]$ with at most $n^{1/200}$ elements. Given a list system, a word $b$ has a \emph{hit} at $(T,j)$ if $b_j\in\Lambda(T,b|_T,j)$. The \emph{support} of the hit is the set $T\cup\{j\}$ with four elements. Put $h=\floor{L/8}$. We call a word \emph{predictable} for the list system if it has $h$ hits with pairwise disjoint supports.
+In the last step of the proof the words and symbols are fixed, and only the roles are random. Let $Y$ be a set of $n$ elements. By Lemma~\ref{lem:symbols}, a large set $W\subseteq Y$ that is spread outside $S$ gives a copy of $Q$ in $Y$, unless some role $\rho(S,\cdot)$ is rare in $W$. This happens with probability $\exp(-\Omega(|W|))$. But there are up to $M^n=\exp(O(nL^2\log L))$ sets $Y$. So we need many spread sets in each $Y$, with sizes that add up to much more than $nL^2\log L$. They must use independent roles, so those with the same $S$ should be disjoint.
+
+We will take each of the $\binom L3$ sets $T$ of three positions and divide most of $Y$ into spread sets whose words agree on $T$. The corresponding sets $S$ contain $T$, but they may be larger, and different $T$ could lead to the same $S$. The words are chosen such that this causes no harm for most elements of $Y$. The letters on $T$ leave only few possibilities for the letters on $S\setminus T$, and a random word rarely agrees with such predictions in many positions. Therefore one can usually recover $T$ from $S$.
+
+A \emph{list system} assigns to every $T\subseteq[L]$ with $|T|=3$, every $u\in[m]^T$ and every $j\in[L]\setminus T$ a set $\Lambda(T,u,j)\subseteq[m]$ with at most $n^{1/200}$ elements. Given a list system, a word $b$ has a \emph{hit} at $(T,j)$ if $b_j\in\Lambda(T,b|_T,j)$. The \emph{support} of the hit is the set $T\cup\{j\}$ with four elements. Put $t=\floor{L/8}$. We call a word \emph{predictable} for the list system if it has $t$ hits with pairwise disjoint supports.
 
 \begin{lemma}\label{lem:words}
 There are words $b(x)$, $x\in V$, such that for every list system and every set of $n$ elements of $V$, fewer than $n/2$ of them have predictable words.
@@ -202,7 +211,7 @@ There are words $b(x)$, $x\in V$, such that for every list system and every set 
 \begin{proof}
 Choose the words independently and uniformly, and fix a list system. Hits with disjoint supports are independent, and each has probability at most $n^{1/200}/m$. So a word is predictable with probability at most
 \[
- \bigl(L^4n^{1/200}/m\bigr)^h\le n^{-L/1000}.
+ \bigl(L^4n^{1/200}/m\bigr)^t\le n^{-L/1000}.
 \]
 The number of list systems is at most $\exp(O(L^4m^3n^{1/200}\log n))=\exp(o(n))$, since $m^3\le n^{3/40}$. The probability that there are a list system, a set of $n$ elements and $\ceil{n/2}$ elements in it with predictable words is therefore at most
 \[
@@ -233,7 +242,7 @@ For each $T$ this leaves at most $2m^3n^{3/4}=o(n/L^3)$ elements of $Y$ that are
 
 From one group we extract at most $1+D^L\log n\le n^{1/200}$ sets, because each of them takes at least the fraction $D^{-L}$ of the remaining elements. So there is a list system in which $\Lambda(T,u,j)$ contains the letter in position $j$ of all sets $W$ that are extracted from the group with the letters $u$ on $T$ and have $j\in S$. If $x\in W$, where $W$ is extracted for $T$ with the set $S$, then $b(x)$ has a hit at $(T,j)$ for every $j\in S\setminus T$.
 
-By Lemma~\ref{lem:words}, at least $n/2$ elements $x$ of $Y$ are not predictable. For each of them choose a maximal family of hits with disjoint supports, and let $I_x$ be the set of the positions that are in none of these supports. The family has fewer than $h$ members, so $|I_x|\ge L/2$, and $I_x$ contains no support of a hit. If $T\subseteq I_x$, and $x$ lies in the set $W$ extracted for $T$ with the set $S$, it follows that
+By Lemma~\ref{lem:words}, at least $n/2$ elements $x$ of $Y$ are not predictable. For each of them choose a maximal family of hits with disjoint supports, and let $I_x$ be the set of the positions that are in none of these supports. The family has fewer than $t$ members, so $|I_x|\ge L/2$, and $I_x$ contains no support of a hit. If $T\subseteq I_x$, and $x$ lies in the set $W$ extracted for $T$ with the set $S$, it follows that
 \begin{equation}\label{eq:trace}
  S\cap I_x=T .
 \end{equation}
@@ -273,8 +282,8 @@ Suppose that all sets counted by $\Phi$ have fewer than $n$ vertices, and let $\
 \end{lemma}
 
 \begin{proof}
-Take $A,B,R$ from Lemma~\ref{lem:sparse}. Let $A'$ be the set of the $x\in A$ that are related to at most $2\delta|B|$ elements of $B$. Then $|A'|\ge|A|/2$. In a colouring, let $R=R_i$ and let $S\subseteq A'$ be a largest subset without the colour $i$. In a digraph let $S\subseteq A'$ be a largest acyclic subset. In both cases $|S|<n$. Let $B'$ be the set of the $y\in B$ that are not related to any $x\in S$. Then $|B'|\ge|B|-2n\delta|B|\ge|B|/2$.
-The union of $S$ with a largest subset of $B'$ without the colour $i$ also misses this colour. The union of $S$ with a largest acyclic subset of $B'$ is acyclic, because one of the two directions does not occur between the two sets. So $\alpha_i(X)\ge\alpha_i(A')+\alpha_i(B')$, and the other factors of $\Phi(X)$ are at least the corresponding factors for $A'$ and for $B'$. Hence $\Phi(X)\ge\Phi(A')+\Phi(B')$, and we can take $Y=A'$ or $Y=B'$.
+Take $A,B,R$ from Lemma~\ref{lem:sparse}. Let $A'$ be the set of the $x\in A$ that are related to at most $2\delta|B|$ elements of $B$. Then $|A'|\ge|A|/2$. In a colouring, let $R=R_i$ and let $Z\subseteq A'$ be a largest subset without the colour $i$. In a digraph let $Z\subseteq A'$ be a largest acyclic subset. In both cases $|Z|<n$. Let $B'$ be the set of the $y\in B$ that are not related to any $x\in Z$. Then $|B'|\ge|B|-2n\delta|B|\ge|B|/2$.
+The union of $Z$ with a largest subset of $B'$ without the colour $i$ also misses this colour. The union of $Z$ with a largest acyclic subset of $B'$ is acyclic, because one of the two directions does not occur between the two sets. So $\alpha_i(X)\ge\alpha_i(A')+\alpha_i(B')$, and the other factors of $\Phi(X)$ are at least the corresponding factors for $A'$ and for $B'$. Hence $\Phi(X)\ge\Phi(A')+\Phi(B')$, and we can take $Y=A'$ or $Y=B'$.
 \end{proof}
 
 \begin{proof}[Proof of Theorems~\ref{thm:directed}(i) and~\ref{thm:colour}(i)]
@@ -284,7 +293,6 @@ Consider a digraph or a colouring on $N$ vertices that does not contain $H$, and
 \section*{Note on AI assistance}
 AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, last repeated on 22 December 2026, was not exhaustive.
 
-\enlargethispage{2\baselineskip}
 \begin{thebibliography}{9}
 \bibitem{ALWZ} R. Alweiss, S. Lovett, K. Wu and J. Zhang, Improved bounds for the sunflower lemma, \emph{Ann. of Math. (2)} 194 (2021), 795--815, \href{https://arxiv.org/abs/1908.08483}{arXiv:1908.08483}.
 \bibitem{BNSS} M. Buci\'c, T. Nguyen, A. Scott and P. Seymour, Induced subgraph density. I. A loglog step towards Erd\H{o}s--Hajnal, \emph{Int. Math. Res. Not. IMRN} 2024, no.~12, 9991--10004, \href{https://arxiv.org/abs/2301.10147}{arXiv:2301.10147}.

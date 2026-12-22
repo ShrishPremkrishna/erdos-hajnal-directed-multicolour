@@ -1,0 +1,299 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amssymb}
+\usepackage[expansion=false]{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The directed and multicolour Erdos-Hajnal problems},pdfauthor={Shrish Premkrishna}}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\renewcommand{\Pr}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\T}{\mathcal T}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\labelenumi}{(\roman{enumi})}
+
+\title{The directed and multicolour Erd\H{o}s--Hajnal problems}
+\author{Shrish Premkrishna}
+\date{December 22, 2026}
+\subjclass[2020]{Primary 05C55, 05D10; Secondary 05C20, 05C15, 05D40}
+\keywords{Erd\H{o}s--Hajnal conjecture, tournament, acyclic set, edge colouring, spread set}
+\thanks{Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International}.}
+
+\begin{document}
+\begin{abstract}
+Hajebi recently disproved the directed and the multicolour versions of the Erd\H{o}s--Hajnal conjecture. We give upper and lower bounds for how badly they fail. The two bounds differ by a factor of order $\sqrt{\log\log N}$ in the exponent.
+For every tournament $H$ that is not transitive there are oriented graphs on $N$ vertices without $H$ in which all acyclic sets have size at most $\exp(C\sqrt{\log N\log\log N})$. For $k\ge4$ and every $k$-edge-coloured complete graph $H$ that violates the multicolour conjecture there are $k$-edge-colourings of $K_N$ without $H$ in which every set of more than $\exp(C\sqrt{\log N\log\log N})$ vertices contains all colours.
+In both cases sets of size $\exp(c\sqrt{\log N})$ always exist, by the classical argument of Erd\H{o}s and Hajnal. The examples come from one random construction with a short proof.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Erd\H{o}s and Hajnal~\cite{EH} conjectured that for every graph $H$ there is $\eps>0$ such that every graph on $N$ vertices without an induced copy of $H$ has a clique or an independent set of size $N^\eps$. They proved this with $\exp(c\sqrt{\log N})$ in place of $N^\eps$.
+Two extensions of the conjecture are false. This was shown recently by Hajebi~\cite{Hajebi}. We ask how large a set one can still guarantee, and give nearly matching bounds. All logarithms are natural.
+
+\subsection*{Tournaments}
+In this paper digraphs have no loops and no parallel arcs, but two vertices may be joined by arcs in both directions. An \emph{oriented graph} is a digraph without such pairs of arcs. A set of vertices is \emph{acyclic} if it induces no directed cycle. We say that a digraph \emph{contains} $H$ if it has a subdigraph isomorphic to $H$.
+Harutyunyan, McDiarmid and Puig i Surroca~\cite{HMP} conjectured that for every tournament $H$, every digraph on $N$ vertices that does not contain $H$ has an acyclic set of size $N^\eps$ with $\eps=\eps(H)>0$. This is true if $H$ is transitive. Hajebi disproved it in all other cases.
+
+\begin{theorem}\label{thm:directed}
+There is an absolute constant $C$, and for every tournament $H$ that is not transitive there is $c>0$, such that the following holds for all sufficiently large $N$.
+\begin{enumerate}
+\item Every digraph on $N$ vertices that does not contain $H$ has an acyclic set of size at least $\exp(c\sqrt{\log N})$.
+\item There is an oriented graph on $N$ vertices that does not contain $H$, and in which every acyclic set has size at most
+\[
+ \exp\bigl(C\sqrt{\log N\log\log N}\bigr).
+\]
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Edge colourings}
+Let $k\ge2$, and let $H$ be a complete graph whose edges are coloured with colours from $[k]$. A colouring of the edges of $K_N$ with the colours $[k]$ contains $H$ if it has a copy of $H$ in which every edge has the same colour as in $H$. The multicolour conjecture~\cite{EH,FGP} says that if it does not contain $H$, then some set of $N^\eps$ vertices misses at least one of the $k$ colours. For $k=2$ this is the original conjecture.
+A \emph{rainbow triangle} is a triangle with three different colours. A \emph{double path} is a $K_4$ with two colours, each of which forms a path on four vertices. For $k\ge4$ Hajebi~\cite[Corollary~2.8 and its proof]{Hajebi} showed that the conjecture fails for $H$ if and only if $H$ contains a rainbow triangle or a double path. For $k=3$ it fails if $H$ contains a double path.
+
+\begin{theorem}\label{thm:colour}
+Suppose that $k\ge4$ and $H$ contains a rainbow triangle, or that $k\ge3$ and $H$ contains a double path. There is a constant $C$ that depends only on $k$, and there is $c>0$, such that the following holds for all sufficiently large $N$.
+\begin{enumerate}
+\item In every colouring of the edges of $K_N$ with $k$ colours that does not contain $H$, some set of at least $\exp(c\sqrt{\log N})$ vertices misses a colour.
+\item There is such a colouring in which every set that misses a colour has at most
+\[
+ \exp\bigl(C\sqrt{\log N\log\log N}\bigr)
+\]
+vertices.
+\end{enumerate}
+\end{theorem}
+
+\subsection*{What was known and what is open}
+The first parts of both theorems are not new in substance. For colourings Erd\H{o}s and Hajnal proved the bound for every $k$ and every $H$, see the introduction of~\cite{FGP}. For the cyclic triangle Harutyunyan, McDiarmid and Puig i Surroca~\cite[Proposition~3.4 of the arXiv version]{HMP} proved the bound in Theorem~\ref{thm:directed}(i). For other tournaments we use the same classical method, and we give a proof that covers both settings.
+
+The second parts improve the bounds that are implicit in~\cite{Hajebi}. There the examples have $N=n^r$ vertices and no acyclic set of size $n$, or no set of size $n$ that misses a colour, provided that $\log n$ is at least a constant times a power of $r$. For the cyclic triangle, the rainbow triangle and the double path this power is $3$, $9$ and $16$, by Theorems~2.10 and~2.7 there. This gives sets of size at most
+\[
+ \exp\bigl(O((\log N)^{3/4})\bigr),\qquad\exp\bigl(O((\log N)^{9/10})\bigr),\qquad\exp\bigl(O((\log N)^{16/17})\bigr),
+\]
+respectively. The exponent $\frac12$ is best possible in all three cases.
+
+A gap remains between $\sqrt{\log N}$ and $\sqrt{\log N\log\log N}$. Our upper bounds have exactly the form of the lower bound that Buci\'c, Nguyen, Scott and Seymour~\cite{BNSS} proved for graphs. They showed that one can replace $\exp(c\sqrt{\log N})$ by $\exp(c\sqrt{\log N\log\log N})$ in the theorem of Erd\H{o}s and Hajnal, which is the case of two colours, and also for ordered graphs~\cite[6.2]{BNSS} and if the host is itself a tournament~\cite[6.4]{BNSS}.
+In our examples many pairs of vertices are not joined by an arc, or have an additional colour. For such hosts we can only prove the classical bound. Does the bound of~\cite{BNSS} hold for acyclic sets in oriented graphs without a given tournament, or for sets that miss a colour if there are more than two colours? If so, then it is sharp there up to the constant $c$.
+
+For three colours the situation is not completely understood. If $H$ is itself a rainbow triangle, then Fox, Grinshpun and Pach~\cite{FGP} showed that the largest guaranteed set has order $N^{1/3}\log^2N$. Theorem~\ref{thm:colour} does not say anything about colourings $H$ with three colours that contain a rainbow triangle but no double path.
+
+The oriented graphs in Theorem~\ref{thm:directed}(ii) contain no cyclic triangle, and their independent sets are acyclic. So with $n=\floor{\exp(C\sqrt{\log N\log\log N})}$ their independence number is at most $n$, while their vertex set cannot be partitioned into fewer than $N/n=\exp(\Omega((\log n)^2/\log\log n))$ acyclic sets. Hajebi showed that this number is not polynomial in $n$, which refuted a conjecture of Harutyunyan, Le, Newman and Thomass\'e~\cite{HLNT}.
+
+\subsection*{The idea}
+The examples in~\cite{Hajebi} are derived from hypergraphs that locally look like lexicographic powers, with the directed four-cycle and a matching with differently coloured edges as templates. We use the same templates. Our construction is different. Every vertex gets a random word. The vertices with a given letter in a given position form a class, and for every vertex $z$ outside the class a random symbol prescribes the arcs or colours between $z$ and the whole class.
+In a complete substructure these prescriptions are obeyed, so that the class looks the same from every outside vertex. The cyclic triangle, the rainbow triangle and the double path have no such classes. Therefore each of them could only occur inside the template, which contains no triangle at all.
+
+To treat both settings together, let $\Sigma$ be a finite set of \emph{labels} with a map $\sigma\mapsto\bar\sigma$ such that $\bar{\bar\sigma}=\sigma$. A \emph{labelling} of a set $V$ assigns to some of the ordered pairs $(x,y)$ of different elements a label, such that $(x,y)$ has the label $\sigma$ if and only if $(y,x)$ has the label $\bar\sigma$. The other pairs have no label.
+Oriented graphs are labellings with two labels that are exchanged by the bar, one for each direction of an arc. Partial edge colourings are labellings with $\bar\sigma=\sigma$. A set $K\subseteq V$ is a \emph{clique} if all its pairs have labels. A subset $U\subset K$ with $2\le|U|<|K|$ is \emph{homogeneous} in $K$ if for every $z\in K\setminus U$ all pairs $(x,z)$ with $x\in U$ have the same label.
+
+\begin{theorem}\label{thm:host}
+Let $Q$ be a labelling of a finite set without cliques of three elements. There is $c>0$ such that for all sufficiently large $n$ there is a labelling of a set $V$ with
+\[
+ |V|\ge\exp\Bigl(c\,\frac{(\log n)^2}{\log\log n}\Bigr)
+\]
+with the following properties.
+\begin{enumerate}
+\item Every $n$ elements of $V$ contain an induced copy of $Q$.
+\item Every clique $K$ with at least three elements has a homogeneous subset $U$ with $2\le|U|<|K|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof of Theorems~\ref{thm:directed}(ii) and~\ref{thm:colour}(ii)]
+Labellings restrict to subsets. Let $n$ be the integer part of $\exp(C\sqrt{\log N\log\log N})$. Then we have $(\log n)^2/\log\log n\ge C'\log N$ for large $N$, where $C'\to\infty$ with $C$. So for a suitable constant $C$ Theorem~\ref{thm:host} gives labellings of exactly $N$ elements.
+
+Let $Q$ be the directed four-cycle. We obtain an oriented graph on $N$ vertices in which every $n$ vertices contain a directed cycle. A tournament that is not transitive contains a cyclic triangle. In a cyclic triangle no two vertices have the same relation to the third, so by (ii) our oriented graph has none.
+
+For colourings let $d$ be a colour that does not occur in the rainbow triangle or in the double path, respectively. Let $Q$ be a matching with $k-1$ edges, one of each colour other than $d$, and in the end give the colour $d$ to all pairs without a label. Since $k\ge3$, some pair in $Q$ has no label. So every $n$ vertices contain every colour. A copy of the rainbow triangle or of the double path would be a clique, because it does not use the colour $d$.
+But neither of them has a homogeneous subset $U$ as in (ii). This is clear for the triangle. Let the two paths of the double path be $wxyz$ and $ywzx$. The map $w\to y\to z\to x\to w$ exchanges them. Up to this symmetry, every $U$ with two or three elements is in the following table, together with an outside vertex that is joined to $U$ in both colours.
+\[
+\begin{array}{c|ccc}
+ U & \{w,x\} & \{w,z\} & \{x,y,z\}\\\hline
+ \text{outside vertex} & y & x & w
+\end{array}
+\qedhere
+\]
+\end{proof}
+
+% LEAN: release only after lean/check.sh and lean/recheck.sh have passed.
+\subsection*{Formal proof}
+Theorems~\ref{thm:directed}, \ref{thm:colour} and~\ref{thm:host} are proved in Lean~4 with Mathlib, the last one for $|Q|\ge2$ and $\Sigma\ne\emptyset$. The code accompanies this paper. The formal proof uses no result from the literature that is not in Mathlib. It has the same steps as the proof below, but it proves its own correlation inequality in place of Suen's, counts predicted positions of a word instead of hits with disjoint supports, and uses other parameters.
+
+\section{The construction}\label{sec:construction}
+
+Let $Q$ be a labelling of $[q]$ with label set $\Sigma$ and without cliques of three elements. We may assume that $q\ge2$ and $\Sigma\ne\emptyset$. The constants in $O$, $\Omega$ and $c>0$ depend only on $q$ and $|\Sigma|$, and $n$ is assumed to be sufficiently large. Put
+\[
+ L=\Bigl\lfloor\frac{\log n}{10^4\log\log n}\Bigr\rfloor,\qquad m=\floor{n^{1/40}},\qquad M=\floor{m^{L/10^4}},\qquad D=L^6 .
+\]
+Then $\log M=\Omega((\log n)^2/\log\log n)$ and $\log M\le L\log n=O(L^2\log L)$. Let $|V|=M$. For each $x\in V$ we will choose a \emph{word} $b(x)\in[m]^L$ with letters $b_1(x),\ldots,b_L(x)$.
+
+Choose independently and uniformly a \emph{role} $\rho(S,x)\in[q]$ for all $S\subseteq[L]$ and $x\in V$, and a \emph{symbol} $\xi(i,v,x)\in\Sigma$ for all $i\in[L]$, $v\in[m]$ and $x\in V$.
+Let $x\ne y$, and let $S(x,y)$ be the set of \emph{all} positions in which $b(x)$ and $b(y)$ agree. Let $\sigma$ be the label of the pair $(\rho(S,x),\rho(S,y))$ in $Q$, where $S=S(x,y)$. If this label exists and
+\begin{equation}\label{eq:symbols}
+ \xi(i,b_i(x),y)=\sigma\quad\text{and}\quad\xi(i,b_i(y),x)=\bar\sigma\qquad\text{for all }i\in[L]\setminus S,
+\end{equation}
+then $(x,y)$ gets the label $\sigma$. Otherwise it gets no label. The definition is symmetric, so this is a labelling. Two elements may have the same word. Then $S=[L]$, and~\eqref{eq:symbols} is no condition.
+
+\begin{lemma}\label{lem:cliques}
+For every choice of words, roles and symbols, every clique $K$ with at least three elements has a homogeneous subset $U$ with $2\le|U|<|K|$.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be a position and $v$ a letter, and let $U=\{x\in K:b_i(x)=v\}$. If $z\in K\setminus U$, then $i\notin S(x,z)$ for all $x\in U$, and by~\eqref{eq:symbols} the pair $(x,z)$ has the label $\xi(i,v,z)$, which does not depend on~$x$. So $U$ is homogeneous in $K$.
+
+Suppose that no such $U$ satisfies $2\le|U|<|K|$. Then in each position the letters of $K$ are all equal or pairwise different. So all pairs in $K$ have the same set $S(x,y)=S$, and the roles $\rho(S,x)$ of any two elements of $K$ form a pair with a label in $Q$. In particular these roles are different, so they form a clique in $Q$ with $|K|\ge3$ elements, a contradiction.
+\end{proof}
+
+It remains to choose the words, symbols and roles such that every $n$ elements of $V$ contain an induced copy of~$Q$.
+
+\section{The symbols}
+
+Let $S\subseteq[L]$. The following condition comes from the work of Lovett, Solomon and Zhang~\cite{LSZ} and of Alweiss, Lovett, Wu and Zhang~\cite{ALWZ} on sunflowers. We say that $W\subseteq V$ is \emph{spread outside $S$} if its words agree on $S$, and for every nonempty $J\subseteq[L]\setminus S$, any prescribed letters on $J$ occur in at most $|W|D^{-|J|}$ words of $W$. We call $x_1,\ldots,x_q$ \emph{generic outside $S$} if in every position outside $S$ their letters are pairwise different.
+
+\begin{lemma}\label{lem:symbols}
+Fix the words. With probability $1-o(1)$ the symbols have the following property. Let $W$ be spread outside $S$ with $w=|W|\ge\sqrt n$, and let $W_1,\ldots,W_q$ be disjoint subsets of $W$ with at least $w/(200q)$ elements each. Then there are $x_a\in W_a$, generic outside $S$, such that for all pairs $(a,a')$ with a label $\sigma$ in $Q$,~\eqref{eq:symbols} holds for $x=x_a$ and $y=x_{a'}$.
+\end{lemma}
+
+\begin{proof}
+We may assume that some pair in $Q$ has a label, since otherwise the first count below suffices. Fix $S,W,W_1,\ldots,W_q$, and let $\T$ be the set of the transversals $U=\{x_1,\ldots,x_q\}$ that are generic outside $S$. For $a\ne a'$ and $i\notin S$, at most $|W_a|w/D$ pairs in $W_a\times W_{a'}$ have the same letter in position~$i$. As $L/D\to0$, we get $|\T|=\Omega(w^q)$.
+For $U\in\T$ let $E_U$ be the event that~\eqref{eq:symbols} holds as required. It prescribes the symbols $\xi(i,b_i(x_a),x_{a'})$ for all $i\notin S$ and all ordered pairs $(a,a')$ with a label in $Q$. These symbols are different: if two of them belong to the same vertex $x_{a'}$ and the same position $i$, then the letters $b_i(x_a)$ are different, because $U$ is generic outside $S$. So $p:=\Pr(E_U)\ge|\Sigma|^{-q^2L}=n^{-o(1)}$ is the same for all $U\in\T$.
+
+Write $U\sim U'$ if $U\ne U'$ and $E_U$ and $E_{U'}$ involve a common symbol. Then $U$ and $U'$ share a vertex. Let
+\[
+ \mu=|\T|p,\qquad\delta=\max_U\sum_{U'\sim U}\Pr(E_{U'}),\qquad\Delta=\sum_U\sum_{U'\sim U}\Pr(E_U\cap E_{U'}).
+\]
+By the inequality of Suen in the form of Janson~\cite[Theorem~3]{Janson}, the probability that no $E_U$ occurs is at most
+\begin{equation}\label{eq:suen}
+ \exp\bigl(-\Omega(\min\{\mu,\,\mu/\delta,\,\mu^2/\Delta\})\bigr).
+\end{equation}
+
+For fixed $U$ there are $O(w^{q-2})$ transversals $U'$ that share at least two vertices with $U$, and for them $\Pr(E_U\cap E_{U'})\le p$. Now let $U\cap U'=\{y\}$. A common symbol has the form $\xi(i,v,y)$, where $v$ is the letter in position $i$ of some vertex of $U\setminus\{y\}$ and of some vertex of $U'\setminus\{y\}$. For $x\in W$ let $f(x)$ be the number of positions $i\notin S$ in which $x$ has the same letter as some vertex of $U\setminus\{y\}$. Then there are at most $g=\sum_{x\in U'\setminus\{y\}}f(x)$ common symbols, and $\Pr(E_U\cap E_{U'})\le s^gp^2$ with $s=\max\{2,|\Sigma|\}$. Since $W$ is spread,
+\[
+ \sum_{x\in W}s^{f(x)}=\sum_{J\subseteq[L]\setminus S}(s-1)^{|J|}\,|W_J|\le w\Bigl(1+\frac{(s-1)(q-1)}D\Bigr)^L,
+\]
+where $W_J$ is the set of the $x\in W$ that have in every position of $J$ the same letter as some vertex of $U\setminus\{y\}$, so that $|W_J|\le(q-1)^{|J|}wD^{-|J|}$.
+Hence the sum of $s^g$ over all $U'$ with $U\cap U'=\{y\}$ and $g\ge1$ is at most
+\[
+ 2\sum_{x_1,\ldots,x_{q-1}\in W}\bigl(s^{f(x_1)+\cdots+f(x_{q-1})}-1\bigr)=O\Bigl(w^{q-1}\frac LD\Bigr).
+\]
+This gives $\delta=O(pw^{q-2}+pw^{q-1}L/D)$ and $\Delta=O(pw^{2q-2}+p^2w^{2q-1}L/D)$, while $\mu=\Omega(pw^q)$. As $w\ge\sqrt n$ and $p=n^{-o(1)}$, all three terms in~\eqref{eq:suen} are $\Omega(wD/L)$.
+There are at most $2^L((q+1)M)^w$ choices of $S,W,W_1,\ldots,W_q$ with $|W|=w$. Since $\log M=O(L^2\log L)$ and $D/L=L^5$, the sum of the failure probabilities over all choices with $w\ge\sqrt n$ is $o(1)$.
+\end{proof}
+
+\section{The words}
+
+A \emph{list system} assigns to every $T\subseteq[L]$ with $|T|=3$, every $u\in[m]^T$ and every $j\in[L]\setminus T$ a set $\Lambda(T,u,j)\subseteq[m]$ with at most $n^{1/200}$ elements. Given a list system, a word $b$ has a \emph{hit} at $(T,j)$ if $b_j\in\Lambda(T,b|_T,j)$. The \emph{support} of the hit is the set $T\cup\{j\}$ with four elements. Put $h=\floor{L/8}$. We call a word \emph{predictable} for the list system if it has $h$ hits with pairwise disjoint supports.
+
+\begin{lemma}\label{lem:words}
+There are words $b(x)$, $x\in V$, such that for every list system and every set of $n$ elements of $V$, fewer than $n/2$ of them have predictable words.
+\end{lemma}
+
+\begin{proof}
+Choose the words independently and uniformly, and fix a list system. Hits with disjoint supports are independent, and each has probability at most $n^{1/200}/m$. So a word is predictable with probability at most
+\[
+ \bigl(L^4n^{1/200}/m\bigr)^h\le n^{-L/1000}.
+\]
+The number of list systems is at most $\exp(O(L^4m^3n^{1/200}\log n))=\exp(o(n))$, since $m^3\le n^{3/40}$. The probability that there are a list system, a set of $n$ elements and $\ceil{n/2}$ elements in it with predictable words is therefore at most
+\[
+ e^{o(n)}\,M^n\,2^n\,n^{-nL/2000}=o(1),
+\]
+because $M\le n^{L/400000}$.
+\end{proof}
+
+From now on fix words as in Lemma~\ref{lem:words} and symbols as in Lemma~\ref{lem:symbols}. Only the roles are random.
+
+\section{Many spread sets}
+
+Let $Y\subseteq V$ with $|Y|=n$. The next lemma concerns only the words.
+
+\begin{lemma}\label{lem:many}
+There are pairs $(S_\nu,W_\nu)$ and subsets $W'_\nu\subseteq W_\nu\subseteq Y$, for $\nu$ in a finite index set, such that
+\begin{enumerate}
+\item[(a)] $W_\nu$ is spread outside $S_\nu$, and $|W_\nu|\ge\sqrt n$ and $|W'_\nu|\ge|W_\nu|/100$,
+\item[(b)] if $\nu\ne\nu'$ and $S_\nu=S_{\nu'}$, then $W'_\nu$ and $W'_{\nu'}$ are disjoint,
+\item[(c)] $\sum_\nu|W'_\nu|=\Omega(nL^3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $T\subseteq[L]$ with $|T|=3$. Split $Y$ into groups by the letters on $T$. From each group of size at least $n^{3/4}$ we extract sets as follows. Let $R$ be the set of the remaining elements of the group, and suppose that $|R|\ge n^{3/4}/2$. Start with $W=R$ and $S=T$. As long as $W$ is not spread outside $S$, there are a nonempty $J\subseteq[L]\setminus S$ and letters on $J$ that occur in more than $|W|D^{-|J|}$ words of $W$. Replace $W$ by the set of these elements and $S$ by $S\cup J$.
+This ends with a set $W$ that is spread outside $S$, with $|W|\ge|R|D^{-L}\ge n^{3/4}/(2D^L)\ge\sqrt n$, as $D^L\le n^{1/1000}$. Extract $W$ with its set $S$, and repeat.
+For each $T$ this leaves at most $2m^3n^{3/4}=o(n/L^3)$ elements of $Y$ that are in no extracted set. The extracted sets for the same $T$ are disjoint. Each of them has $T\subseteq S$.
+
+From one group we extract at most $1+D^L\log n\le n^{1/200}$ sets, because each of them takes at least the fraction $D^{-L}$ of the remaining elements. So there is a list system in which $\Lambda(T,u,j)$ contains the letter in position $j$ of all sets $W$ that are extracted from the group with the letters $u$ on $T$ and have $j\in S$. If $x\in W$, where $W$ is extracted for $T$ with the set $S$, then $b(x)$ has a hit at $(T,j)$ for every $j\in S\setminus T$.
+
+By Lemma~\ref{lem:words}, at least $n/2$ elements $x$ of $Y$ are not predictable. For each of them choose a maximal family of hits with disjoint supports, and let $I_x$ be the set of the positions that are in none of these supports. The family has fewer than $h$ members, so $|I_x|\ge L/2$, and $I_x$ contains no support of a hit. If $T\subseteq I_x$, and $x$ lies in the set $W$ extracted for $T$ with the set $S$, it follows that
+\begin{equation}\label{eq:trace}
+ S\cap I_x=T .
+\end{equation}
+For each extracted set $W$, for $T$, let $W'$ be the set of the unpredictable $x\in W$ with $T\subseteq I_x$. If $x$ lies in $W'$ for one set and in $W''$ for another, and both have the same $S$, then by~\eqref{eq:trace} they have the same $T$, and so they are equal. This is~(b).
+
+The sizes $|W'|$ sum to at least $\frac n2\binom{\ceil{L/2}}3-o(n)\ge\frac{nL^3}{100}$. The sets with $|W'|<|W|/100$ contribute at most $\frac n{100}\binom L3\le\frac{nL^3}{600}$. We omit them, and (c) follows.
+\end{proof}
+
+\section{End of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:host}]
+Part (ii) is Lemma~\ref{lem:cliques}. For (i) let $Y\subseteq V$ with $|Y|=n$, and take the sets from Lemma~\ref{lem:many}. They do not depend on the roles. Suppose that for some $\nu$ every role $\rho(S_\nu,\cdot)=a$ occurs at least $|W'_\nu|/(2q)$ times in $W'_\nu$. These elements form $q$ disjoint subsets of $W_\nu$ with at least $|W_\nu|/(200q)$ elements each. Let $x_1,\ldots,x_q$ be as in Lemma~\ref{lem:symbols}.
+They are generic outside $S_\nu$, so $S(x_a,x_{a'})=S_\nu$ for $a\ne a'$. Hence $(x_a,x_{a'})$ has the same label as $(a,a')$ in $Q$, or none if $(a,a')$ has none. So $Y$ contains an induced copy of~$Q$.
+
+If $Y$ contains no such copy, then in every $W'_\nu$ some role $\rho(S_\nu,\cdot)$ occurs fewer than $|W'_\nu|/(2q)$ times, which is half of the expected number. By Chernoff's bound, for one $\nu$ this has probability $\exp(-\Omega(|W'_\nu|))$. For different $\nu$ these events are independent, since they concern roles for different sets $S$ or for disjoint sets of vertices. By (c) all of them occur with probability at most $\exp(-\Omega(nL^3))$. There are at most $M^n=\exp(O(nL^2\log L))$ sets $Y$. So with probability $1-o(1)$ every set of $n$ elements contains an induced copy of $Q$.
+\end{proof}
+
+\section{Lower bounds}\label{sec:lower}
+
+We prove Theorems~\ref{thm:directed}(i) and~\ref{thm:colour}(i) together. The method of passing to a sparse pair is due to Erd\H{o}s and Hajnal.
+
+Let $V$ be the vertex set. In a colouring let $R_i$ be the relation ``$xy$ has colour $i$''. In a digraph there are two relations, ``there is an arc from $x$ to $y$'' and ``there is an arc from $y$ to $x$''. For a relation $R$ and disjoint $A,B\subseteq V$ let $R(A,B)$ be the number of pairs $(x,y)\in A\times B$ in $R$. Let $h=|V(H)|$.
+
+\begin{lemma}\label{lem:sparse}
+Let $0<\delta\le1$, let $X\subseteq V$ contain no copy of $H$, and let $|X|\ge h$. Then there are disjoint sets $A,B\subseteq X$ of size at least $\delta^h|X|/(2h^2)$ and one of the relations $R$ with $R(A,B)<\delta|A||B|$.
+\end{lemma}
+
+\begin{proof}
+Put $s=\delta^h|X|/(2h^2)$ and suppose that there are no such sets. Choose disjoint sets $U_1,\ldots,U_h\subseteq X$ of size $\floor{|X|/h}\ge|X|/(2h)=sh\delta^{-h}$. We embed the vertices $1,\ldots,h$ of $H$ one after another, vertex $i$ into the current set $U_i$. Suppose that $l$ of the sets are left, all of size at least $sl\delta^{-l}$. Let $U_i$ be the first of them. For each later $U_j$, fewer than $s$ vertices of $U_i$ are related to fewer than $\delta|U_j|$ vertices of $U_j$ in the relation that $H$ prescribes for $ij$. Otherwise these vertices and $U_j$ would be a sparse pair.
+As $|U_i|\ge sl$, some $x_i\in U_i$ is good for all later sets. Replace each later $U_j$ by the vertices related to $x_i$ as prescribed. Their number is at least $sl\delta^{-(l-1)}$. In the end we obtain a copy of $H$.
+\end{proof}
+
+For a set $X$ let $\alpha_i(X)$ be the largest size of a subset without the colour $i$, and let $\Phi(X)=\prod_{i=1}^k\alpha_i(X)$. For a digraph let $\Phi(X)$ be the largest size of an acyclic subset. In this case we put $k=1$.
+
+\begin{lemma}\label{lem:halve}
+Suppose that all sets counted by $\Phi$ have fewer than $n$ vertices, and let $\delta=1/(8n)$. If $X$ contains no copy of $H$ and $|X|\ge h$, then there is $Y\subseteq X$ with $|Y|\ge\delta^h|X|/(4h^2)$ and $\Phi(Y)\le\frac12\Phi(X)$.
+\end{lemma}
+
+\begin{proof}
+Take $A,B,R$ from Lemma~\ref{lem:sparse}. Let $A'$ be the set of the $x\in A$ that are related to at most $2\delta|B|$ elements of $B$. Then $|A'|\ge|A|/2$. In a colouring, let $R=R_i$ and let $S\subseteq A'$ be a largest subset without the colour $i$. In a digraph let $S\subseteq A'$ be a largest acyclic subset. In both cases $|S|<n$. Let $B'$ be the set of the $y\in B$ that are not related to any $x\in S$. Then $|B'|\ge|B|-2n\delta|B|\ge|B|/2$.
+The union of $S$ with a largest subset of $B'$ without the colour $i$ also misses this colour. The union of $S$ with a largest acyclic subset of $B'$ is acyclic, because one of the two directions does not occur between the two sets. So $\alpha_i(X)\ge\alpha_i(A')+\alpha_i(B')$, and the other factors of $\Phi(X)$ are at least the corresponding factors for $A'$ and for $B'$. Hence $\Phi(X)\ge\Phi(A')+\Phi(B')$, and we can take $Y=A'$ or $Y=B'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:directed}(i) and~\ref{thm:colour}(i)]
+Consider a digraph or a colouring on $N$ vertices that does not contain $H$, and suppose that all sets counted by $\Phi$ have fewer than $n$ vertices, where $n\ge2$. Then $\Phi(V)<n^k$. So Lemma~\ref{lem:halve} can be applied at most $2k\log n+1$ times before $\Phi$ falls below $1$. This is impossible for a nonempty set, so the lemma must stop applying, and this happens only when fewer than $h$ vertices are left. Each application costs a factor of at most $(8n)^h4h^2$. Therefore $\log N\le C_{h,k}(\log n)^2$, that is, $n\ge\exp(c\sqrt{\log N})$.
+\end{proof}
+
+\section*{Note on AI assistance}
+AI systems (OpenAI Codex and Anthropic Claude) found the proofs, wrote the Lean formalization, searched the literature and wrote this paper. No person has checked the arguments. The literature search, last repeated on 22 December 2026, was not exhaustive.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{ALWZ} R. Alweiss, S. Lovett, K. Wu and J. Zhang, Improved bounds for the sunflower lemma, \emph{Ann. of Math. (2)} 194 (2021), 795--815, \href{https://arxiv.org/abs/1908.08483}{arXiv:1908.08483}.
+\bibitem{BNSS} M. Buci\'c, T. Nguyen, A. Scott and P. Seymour, Induced subgraph density. I. A loglog step towards Erd\H{o}s--Hajnal, \emph{Int. Math. Res. Not. IMRN} 2024, no.~12, 9991--10004, \href{https://arxiv.org/abs/2301.10147}{arXiv:2301.10147}.
+\bibitem{EH} P. Erd\H{o}s and A. Hajnal, Ramsey-type theorems, \emph{Discrete Appl. Math.} 25 (1989), 37--52.
+\bibitem{FGP} J. Fox, A. Grinshpun and J. Pach, The Erd\H{o}s--Hajnal conjecture for rainbow triangles, \emph{J. Combin. Theory Ser. B} 111 (2015), 75--125, \href{https://arxiv.org/abs/1303.2951}{arXiv:1303.2951}.
+\bibitem{Hajebi} S. Hajebi, Lexicographic amplification for directed hypergraphs, \href{https://arxiv.org/abs/2612.06264v2}{arXiv:2612.06264v2} (2026).
+\bibitem{HLNT} A. Harutyunyan, T.-N. Le, A. Newman and S. Thomass\'e, Coloring dense digraphs, \emph{Combinatorica} 39 (2019), 1021--1053.
+\bibitem{HMP} A. Harutyunyan, C. McDiarmid and G. Puig i Surroca, Acyclic sets and colorings in digraphs under restrictions on degrees and cycle lengths, \emph{J. Graph Theory} (2026), published online, \href{https://arxiv.org/abs/2603.02947}{arXiv:2603.02947}.
+\bibitem{Janson} S. Janson, New versions of Suen's correlation inequality, \emph{Random Structures Algorithms} 13 (1998), 467--483.
+\bibitem{LSZ} S. Lovett, N. Solomon and J. Zhang, From DNF compression to sunflower theorems via regularity, in \emph{34th Computational Complexity Conference (CCC 2019)}, LIPIcs 137, 2019, 5:1--5:14.
+\end{thebibliography}
+\end{document}

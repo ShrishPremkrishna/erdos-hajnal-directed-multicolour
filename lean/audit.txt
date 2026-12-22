@@ -1,0 +1,117 @@
+directedTheorem : DirectedTheorem
+multicolourTheorem : MulticolourTheorem
+structure ErdosHajnal.DiGraph.{u_1} (V : Type u_1) : Type u_1
+number of parameters: 1
+fields:
+  ErdosHajnal.DiGraph.Arc : V → V → Prop
+  ErdosHajnal.DiGraph.irrefl : ∀ (x : V), ¬self.Arc x x
+constructor:
+  ErdosHajnal.DiGraph.mk.{u_1} {V : Type u_1} (Arc : V → V → Prop) (irrefl : ∀ (x : V), ¬Arc x x) : DiGraph V
+def ErdosHajnal.DiGraph.IsOriented.{u_1} : {V : Type u_1} → DiGraph V → Prop :=
+fun {V} D => ∀ (x y : V), D.Arc x y → ¬D.Arc y x
+def ErdosHajnal.DiGraph.IsTournament.{u_2} : {W : Type u_2} → DiGraph W → Prop :=
+fun {W} H => H.IsOriented ∧ ∀ (x y : W), x ≠ y → H.Arc x y ∨ H.Arc y x
+def ErdosHajnal.DiGraph.IsTransitive.{u_2} : {W : Type u_2} → DiGraph W → Prop :=
+fun {W} H => ∀ (x y z : W), H.Arc x y → H.Arc y z → H.Arc x z
+def ErdosHajnal.DiGraph.Contains.{u_1, u_2} : {V : Type u_1} → {W : Type u_2} → DiGraph V → DiGraph W → Prop :=
+fun {V} {W} D H => ∃ φ, ∀ (x y : W), H.Arc x y → D.Arc (φ x) (φ y)
+def ErdosHajnal.DiGraph.IsAcyclicOn.{u_1} : {V : Type u_1} → DiGraph V → Finset V → Prop :=
+fun {V} D A => ∀ (x : V), ¬Relation.TransGen (fun u v => u ∈ A ∧ v ∈ A ∧ D.Arc u v) x x
+def ErdosHajnal.DirectedTheorem : Prop :=
+∃ C,
+  ∀ (W : Type) [Finite W] (H : DiGraph W),
+    H.IsTournament →
+      ¬H.IsTransitive →
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              (∀ (D : DiGraph (Fin N)),
+                  ¬D.Contains H → ∃ A, D.IsAcyclicOn A ∧ Real.exp (c * √(Real.log ↑N)) ≤ ↑A.card) ∧
+                ∃ D,
+                  D.IsOriented ∧
+                    ¬D.Contains H ∧
+                      ∀ (A : Finset (Fin N)),
+                        D.IsAcyclicOn A → ↑A.card ≤ Real.exp (C * √(Real.log ↑N * Real.log (Real.log ↑N)))
+structure ErdosHajnal.EdgeColouring.{u_1} (k : ℕ) (V : Type u_1) : Type u_1
+number of parameters: 2
+fields:
+  ErdosHajnal.EdgeColouring.colour : V → V → Fin k
+  ErdosHajnal.EdgeColouring.symm : ∀ (x y : V), self.colour x y = self.colour y x
+constructor:
+  ErdosHajnal.EdgeColouring.mk.{u_1} {k : ℕ} {V : Type u_1} (colour : V → V → Fin k)
+    (symm : ∀ (x y : V), colour x y = colour y x) : EdgeColouring k V
+def ErdosHajnal.EdgeColouring.Contains.{u_1, u_2} : {k : ℕ} →
+  {V : Type u_1} → {W : Type u_2} → EdgeColouring k V → EdgeColouring k W → Prop :=
+fun {k} {V} {W} G H => ∃ φ, ∀ (x y : W), x ≠ y → G.colour (φ x) (φ y) = H.colour x y
+def ErdosHajnal.EdgeColouring.MissesColour.{u_1} : {k : ℕ} → {V : Type u_1} → EdgeColouring k V → Finset V → Prop :=
+fun {k} {V} G A => ∃ i, ∀ x ∈ A, ∀ y ∈ A, x ≠ y → G.colour x y ≠ i
+def ErdosHajnal.EdgeColouring.HasRainbowTriangle.{u_2} : {k : ℕ} → {W : Type u_2} → EdgeColouring k W → Prop :=
+fun {k} {W} H =>
+  ∃ x y z,
+    x ≠ y ∧ y ≠ z ∧ x ≠ z ∧ H.colour x y ≠ H.colour y z ∧ H.colour y z ≠ H.colour x z ∧ H.colour x y ≠ H.colour x z
+def ErdosHajnal.EdgeColouring.HasDoublePath.{u_2} : {k : ℕ} → {W : Type u_2} → EdgeColouring k W → Prop :=
+fun {k} {W} H =>
+  ∃ w x y z i j,
+    w ≠ x ∧
+      w ≠ y ∧
+        w ≠ z ∧
+          x ≠ y ∧
+            x ≠ z ∧
+              y ≠ z ∧
+                i ≠ j ∧
+                  H.colour w x = i ∧
+                    H.colour x y = i ∧ H.colour y z = i ∧ H.colour y w = j ∧ H.colour w z = j ∧ H.colour z x = j
+def ErdosHajnal.MulticolourTheorem : Prop :=
+∀ (k : ℕ),
+  ∃ C,
+    ∀ (W : Type) [Finite W] (H : EdgeColouring k W),
+      4 ≤ k ∧ H.HasRainbowTriangle ∨ 3 ≤ k ∧ H.HasDoublePath →
+        ∃ c,
+          0 < c ∧
+            ∀ᶠ (N : ℕ) in Filter.atTop,
+              (∀ (G : EdgeColouring k (Fin N)),
+                  ¬G.Contains H → ∃ A, G.MissesColour A ∧ Real.exp (c * √(Real.log ↑N)) ≤ ↑A.card) ∧
+                ∃ G,
+                  ¬G.Contains H ∧
+                    ∀ (A : Finset (Fin N)),
+                      G.MissesColour A → ↑A.card ≤ Real.exp (C * √(Real.log ↑N * Real.log (Real.log ↑N)))
+@hostTheorem : ∀ {s q : ℕ} {bar : Fin s → Fin s},
+  Function.Involutive bar →
+    ∀ (Q : Labelling bar (Fin q)),
+      Q.IsTriangleFree →
+        1 ≤ s →
+          2 ≤ q →
+            ∃ c,
+              0 < c ∧
+                ∀ᶠ (n : ℕ) in Filter.atTop,
+                  ∃ N G, Real.exp (c * Real.log ↑n ^ 2 / Real.log (Real.log ↑n)) ≤ ↑N ∧ G.IsFull Q n ∧ G.HasHomogeneous
+structure ErdosHajnal.Labelling.{u_1} {s : ℕ} (bar : Fin s → Fin s) (V : Type u_1) : Type u_1
+number of parameters: 3
+fields:
+  ErdosHajnal.Labelling.label : V → V → Option (Fin s)
+  ErdosHajnal.Labelling.symm : ∀ (x y : V), self.label y x = Option.map bar (self.label x y)
+  ErdosHajnal.Labelling.loopless : ∀ (x : V), self.label x x = none
+constructor:
+  ErdosHajnal.Labelling.mk.{u_1} {s : ℕ} {bar : Fin s → Fin s} {V : Type u_1} (label : V → V → Option (Fin s))
+    (symm : ∀ (x y : V), label y x = Option.map bar (label x y)) (loopless : ∀ (x : V), label x x = none) :
+    Labelling bar V
+def ErdosHajnal.Labelling.IsTriangleFree.{u_1} : {s : ℕ} →
+  {bar : Fin s → Fin s} → {V : Type u_1} → Labelling bar V → Prop :=
+fun {s} {bar} {V} G =>
+  ∀ (x y z : V), x ≠ y → y ≠ z → x ≠ z → ¬(G.label x y ≠ none ∧ G.label y z ≠ none ∧ G.label x z ≠ none)
+def ErdosHajnal.Labelling.IsFull.{u_1} : {s : ℕ} →
+  {bar : Fin s → Fin s} → {V : Type u_1} → {q : ℕ} → Labelling bar V → Labelling bar (Fin q) → ℕ → Prop :=
+fun {s} {bar} {V} {q} G Q n =>
+  ∀ (A : Finset V),
+    n ≤ A.card →
+      ∃ x, Function.Injective x ∧ (∀ (a : Fin q), x a ∈ A) ∧ ∀ (a b : Fin q), G.label (x a) (x b) = Q.label a b
+def ErdosHajnal.Labelling.HasHomogeneous.{u_1} : {s : ℕ} →
+  {bar : Fin s → Fin s} → {V : Type u_1} → Labelling bar V → Prop :=
+fun {s} {bar} {V} G =>
+  ∀ (k : ℕ) (x : Fin k → V),
+    3 ≤ k →
+      (∀ (a b : Fin k), a ≠ b → G.label (x a) (x b) ≠ none) →
+        ∃ U, 1 < U.card ∧ U ≠ Finset.univ ∧ ∀ z ∉ U, ∀ a ∈ U, ∀ b ∈ U, G.label (x a) (x z) = G.label (x b) (x z)
+'ErdosHajnal.directedTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosHajnal.multicolourTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ErdosHajnal.hostTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
